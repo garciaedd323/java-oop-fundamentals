@@ -75,17 +75,18 @@ classDiagram
 
 ## How to run
 
-Requires Java 17 or later. Open the folder in IntelliJ IDEA and run any class with a `main` method, or use the command line:
+Requires Java 17 or later. This is a Gradle project; the Gradle wrapper is included, so Gradle does not need to be installed.
 
 ```bash
-javac -d out $(find src -name "*.java")
-java -cp out com.almacen.Main
+./gradlew build                                   # compile and run the tests (gradlew.bat on Windows)
+java -cp build/classes/java/main com.almacen.Main # run one of the programs
 ```
+
+In IntelliJ IDEA, open the folder as a Gradle project and run any class with a `main` method.
 
 Most console exercises ask for input with `Scanner`, so run them in a terminal.
 
 ## Next steps
 
 - Add JUnit 5 tests for the business logic (`precioInventario()`, `calcularTotal()`).
-- Move to a Maven or Gradle project structure.
 - Use these skills for API test automation with Rest Assured.

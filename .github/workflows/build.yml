@@ -20,5 +20,5 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Compile all sources
-        run: javac -encoding UTF-8 -d out $(find src -name "*.java")
+      - name: Build and test
+        run: ./gradlew build
