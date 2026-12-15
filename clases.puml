@@ -1,0 +1,75 @@
+@startuml
+
+class Persona {
+   -nombre: String
+   -apellido: String
+}
+
+class Vendedor {
+   -vendedorId: int
+   -tipoVendedor: String
+   +cantidadVenta()
+}
+
+class Cliente {
+    -clienteId: int
+    -carteraDisponible: double
+}
+
+class Producto {
+    -nombre: String
+    -inventario:int
+    -precio: double
+    -productoId:int
+    + precioInventario()
+}
+
+class Almacen {
+    -nombre: String
+    -direccion: String
+}
+class Venta {
+    -fecha: Date
+    -total: double
+    +calcularTotal()
+}
+
+class DetalleVenta {
+  -cantidad: int
+  -subtotal: double
+}
+
+class Alimenticio {
+    - nutrientes: String
+    -numeroControlSanitario: int
+}
+
+class Perecedero {
+    -fechaDeVencimiento: Date
+    -refrigeración: boolean
+}
+
+class NoPerecedero {
+    - duracionMeses: int
+}
+
+class Limpieza {
+    -clasificación: String
+    -marca:String
+    -presentacion: String
+
+}
+Persona <|-- Vendedor
+Persona <|-- Cliente
+Producto <|-- Alimenticio
+Alimenticio <|-- Perecedero
+Alimenticio <|-- NoPerecedero
+Producto <|-- Limpieza
+
+Almacen "1" o-- "*" Producto : vende
+Vendedor "1" -- "*" Venta : realiza
+Cliente "1" -- "*" Venta : compra
+Venta "1" *-- "1..*" DetalleVenta : contiene
+DetalleVenta "*" -- "1" Producto : refiere
+Almacen "1" o-- "2" Vendedor : emplea
+@enduml
