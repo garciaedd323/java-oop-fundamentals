@@ -1,6 +1,6 @@
 # Java OOP Fundamentals
 
-My Java learning projects: from basic console exercises to small object-oriented models with inheritance, abstract classes and interfaces.
+My Java learning projects: from basic console exercises to small object-oriented models with inheritance, abstract classes and interfaces, with unit tests in JUnit 5.
 
 [![Build](https://github.com/garciaedd323/java-oop-fundamentals/actions/workflows/build.yml/badge.svg)](https://github.com/garciaedd323/java-oop-fundamentals/actions/workflows/build.yml)
 
@@ -73,20 +73,34 @@ classDiagram
     }
 ```
 
+## Tests
+
+Unit tests use JUnit 5 and live in `src/test/java`, mirroring the package of the class they test. They follow the Arrange–Act–Assert pattern, and expected values are calculated by hand, never with the code under test.
+
+| Test class | What it checks |
+|---|---|
+| `ProductoTest` | `precioInventario()` multiplies price by stock; returns 0 when there is no stock |
+| `VentaTest` | `calcularTotal()` adds up the subtotals of all items; a sale with no items totals 0; creating a sale registers it with the seller |
+
+`VentaTest` builds a fresh seller, customer and sale before each test with `@BeforeEach`, so tests are isolated and do not depend on execution order.
+
+The GitHub Actions workflow runs `./gradlew build` on every push, which compiles the code and runs all tests.
+
 ## How to run
 
 Requires Java 17 or later. This is a Gradle project; the Gradle wrapper is included, so Gradle does not need to be installed.
 
 ```bash
-./gradlew build                                   # compile and run the tests (gradlew.bat on Windows)
+./gradlew test                                    # run the tests (gradlew.bat on Windows)
+./gradlew build                                   # compile and run the tests
 java -cp build/classes/java/main com.almacen.Main # run one of the programs
 ```
 
 In IntelliJ IDEA, open the folder as a Gradle project and run any class with a `main` method.
 
-Most console exercises ask for input with `Scanner`, so run them in a terminal.
+Most console exercises ask for input with `Scanner`, so run them in a terminal. The test report is generated at `build/reports/tests/test/index.html`.
 
 ## Next steps
 
-- Add JUnit 5 tests for the business logic (`precioInventario()`, `calcularTotal()`).
+- Extend test coverage to other packages (`catalogo`, `zoologico`).
 - Use these skills for API test automation with Rest Assured.
